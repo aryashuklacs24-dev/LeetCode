@@ -1,17 +1,35 @@
-class Solution {
-    public int uniquePaths(int m, int n) {
-        int[][] arr=new int[m][n];
-        for(int i=0;i<m;i++){
-          for(int j=0;j<n;j++){
-            if(i==0||j==0){
-                arr[i][j]=1;
 
+class Solution {
+    int[][] dp;
+
+    public int uniquePaths(int m, int n) {
+        dp = new int[m][n];
+
+        for(int i = 0; i < m; i++) {
+            for(int j = 0; j < n; j++) {
+                dp[i][j] = -1;
             }
-            else{
-                arr[i][j]=arr[i-1][j]+arr[i][j-1];
-            }
-          }
         }
-        return arr[m-1][n-1];
+
+        return fun(0, 0, m, n);
+    }
+
+    int fun(int i, int j, int m, int n) {
+        if(i >= m || j >= n) {
+            return 0;
+        }
+
+        if(i == m-1 && j == n-1) {
+            return 1;
+        }
+
+        if(dp[i][j] != -1) {
+            return dp[i][j];
+        }
+
+        int down = fun(i+1, j, m, n);
+        int right = fun(i, j+1, m, n);
+
+        return dp[i][j] = down + right;
     }
 }
